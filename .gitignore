@@ -1,0 +1,47 @@
+# Modèles (trop volumineux)
+*.ckpt
+*.safetensors
+*.pth
+*.bin
+*.onnx
+models/
+embeddings/
+loras/
+vae/
+controlnet/
+upscale_models/
+
+# Sorties et données utilisateur
+output/
+input/
+temp/
+user/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Logs
+*.log
+nohup.out
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# ComfyUI spécifique
+comfyui.log
+comfyui_prev_*.png

@@ -1,0 +1,56 @@
+# ComfyUI Requirements - Optimisé pour RTX 5090 / GPUhub
+
+# Core dependencies
+comfyui-frontend-package==1.39.16
+comfyui-workflow-templates==0.9.2
+comfyui-embedded-docs==0.4.1
+
+# PyTorch avec CUDA
+torch>=2.0.0
+torchsde
+torchvision
+torchaudio
+
+# Scientific computing
+numpy>=1.25.0
+einops
+scipy
+
+# ML/NLP
+transformers>=4.50.3
+tokenizers>=0.13.3
+sentencepiece
+safetensors>=0.4.2
+
+# Web server
+aiohttp>=3.11.8
+yarl>=1.18.0
+
+# Utilities
+pyyaml
+Pillow
+tqdm
+psutil
+
+# Database
+alembic
+SQLAlchemy
+
+# Video/Audio
+av>=14.2.0
+
+# ComfyUI specific
+comfy-kitchen>=0.2.7
+comfy-aimdo>=0.2.0
+
+# HTTP client
+requests
+
+# Optional but recommended
+kornia>=0.7.1
+spandrel
+pydantic~=2.0
+pydantic-settings~=2.0
+PyOpenGL
+PyOpenGL-accelerate
+glfw
