@@ -37,9 +37,30 @@ pip install -r requirements.txt
 cd ../..
 
 echo ""
-echo "📦 Étape 4/4 : Vérification..."
+echo "📦 Étape 4/5 : Vérification..."
 python3 -c "import torch; print(f'✅ PyTorch {torch.__version__} installé')"
 python3 -c "import torch; print(f'✅ CUDA disponible: {torch.cuda.is_available()}')"
+
+echo ""
+echo "📦 Étape 5/5 : Installation Comfy Pilot (MCP pour OpenCode)..."
+
+# Installation OpenCode CLI
+echo "   → OpenCode CLI..."
+curl -fsSL https://opencode.ai/install | bash
+
+# Installation Comfy Pilot
+echo "   → Comfy Pilot..."
+cd custom_nodes
+if [ -d "comfy-pilot" ]; then
+    echo "   ⚠️  Comfy Pilot existe déjà"
+else
+    git clone https://github.com/ConstantineB6/comfy-pilot.git
+fi
+
+# Application des patches (cloud fix + heartbeat + MCP)
+echo "   → Application des patches cloud..."
+cd ..
+curl -fsSL https://raw.githubusercontent.com/wuraaang/comfy-pilot-fast/main/install.sh | bash -s "$(pwd)"
 
 echo ""
 echo "✅ Installation terminée avec succès !"
@@ -47,7 +68,4 @@ echo ""
 echo "🎮 Pour démarrer ComfyUI :"
 echo "   bash start.sh"
 echo ""
-echo "📖 Documentation :"
-echo "   - README.md pour plus d'infos"
-echo "   - Port utilisé : 6006 (GPUhub)"
-echo ""
+echo 

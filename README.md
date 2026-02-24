@@ -33,6 +33,24 @@ bash start.sh
 
 **Accès** : Via l'onglet "Custom" dans l'interface GPUhub (port 6006)
 
+## 🤖 Comfy Pilot (OpenCode MCP)
+
+Ce setup inclut **automatiquement** :
+- **OpenCode CLI** - Terminal AI dans ComfyUI
+- **Comfy Pilot** - 15 outils MCP pour manipuler vos workflows
+- **Patches cloud** - WebSocket heartbeat, session persistence
+
+**Utilisation** :
+1. Ouvrez ComfyUI via l'onglet "Custom"
+2. Cliquez sur le bouton **"Comfy Pilot"** dans la barre d'outils
+3. Authentifiez-vous dans le terminal si demandé
+4. Utilisez l'IA pour créer/modifier vos workflows !
+
+**Exemples de commandes** :
+- *"Ajoute un KSampler connecté à un checkpoint loader"*
+- *"Génère une image avec le modèle SDXL"*
+- *"Connecte le nœud Load Image au VAE"*
+
 ## 🔄 Mise à jour
 
 ```bash
@@ -45,8 +63,8 @@ Met à jour ComfyUI et ComfyUI-Manager automatiquement.
 
 ```
 comfyui-gpuhub-setup5090/
-├── install.sh          # Installation initiale
-├── start.sh            # Démarrage serveur
+├── install.sh          # Installation initiale (ComfyUI + Comfy Pilot)
+├── start.sh            # Démarrage serveur (OpenCode backend)
 ├── update.sh           # Mise à jour
 ├── requirements.txt    # Dépendances Python
 └── README.md          # Ce fichier
@@ -77,6 +95,7 @@ bash start.sh
 ## 📝 Notes
 
 - **ComfyUI-Manager** inclus pour gestion des modèles/nœuds
+- **Comfy Pilot + OpenCode** : Terminal AI intégré avec MCP
 - **torchaudio** : Désactivé (non critique pour images)
 - **Modèles** : Placer dans `ComfyUI/models/checkpoints/`
 

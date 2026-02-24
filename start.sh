@@ -25,8 +25,8 @@ echo "   Port : 6006"
 echo "   Logs : comfyui.log"
 echo ""
 
-# Démarrage avec nohup
-nohup python3 main.py --listen 0.0.0.0 --port 6006 > comfyui.log 2>&1 &
+# Démarrage avec nohup et configuration Comfy Pilot
+nohup env -u CLAUDECODE COMFY_PILOT_BACKEND=opencode python3 main.py --listen 0.0.0.0 --port 6006 > comfyui.log 2>&1 &
 PID=$!
 
 echo "✅ Serveur démarré avec PID : $PID"
